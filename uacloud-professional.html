@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UACloud · Universidade de Alicante</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #fafafa;
+            --bg-tertiary: #f5f5f5;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            --accent-blue: #0066ff;
+            --accent-blue-light: #4d94ff;
+            --accent-blue-lighter: #e6f0ff;
+            --border: #e5e5e5;
+            --border-light: #f0f0f0;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --gradient: linear-gradient(135deg, #0066ff 0%, #004de6 100%);
+        }
+
+        /* Dark Mode Variables */
+        [data-theme="dark"] {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #252525;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-tertiary: #666666;
+            --accent-blue: #4d94ff;
+            --accent-blue-light: #6ba3ff;
+            --accent-blue-lighter: #001a3d;
+            --border: #2a2a2a;
+            --border-light: #1a1a1a;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --gradient: linear-gradient(135deg, #4d94ff 0%, #0066ff 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3c72 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-content {
+            max-width: 100%;
+            margin: 0;
+            padding: 0 20px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Logo */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-section:hover .logo-img {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 300;
+            color: white;
+            letter-spacing: 0.5px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 20px;
+            display: none;
+        }
+
+        .logo-subtitle {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            top: -3px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 8px 40px 8px 16px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background: var(--bg-primary);
+            box-shadow: 0 0 0 3px var(--accent-blue-lighter);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+            pointer-events: none;
+            font-size: 16px;
+        }
+
+        /* Nav Actions */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 8px;
+            height: 8px;
+            background: #ff4444;
+            border-radius: 50%;
+            border: 2px solid #2c5aa0;
+        }
+
+        /* User Menu */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 8px 4px 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 12px;
+        }
+
+        .user-menu:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #2c5aa0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            overflow: hidden;
+        }
+
+        .user-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: white;
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-welcome {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            letter-spacing: -1px;
+        }
+
+        .hero-date {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* Quick Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-blue-lighter);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 20px;
+            color: var(--accent-blue);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 32px;
+        }
+
+        /* Applications Section */
+        .applications-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 32px;
+            min-height: 600px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 8px;
+            padding: 4px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+        }
+
+        .view-btn {
+            padding: 8px 12px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .view-btn.active {
+            background: var(--bg-primary);
+            color: var(--accent-blue);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* App Categories */
+        .app-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .app-category {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .app-category:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-blue-light);
+        }
+
+        .category-header {
+            padding: 20px 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: all 0.3s;
+        }
+
+        .category-header:hover {
+            background: var(--bg-secondary);
+        }
+
+        .category-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .category-emoji {
+            font-size: 24px;
+            color: var(--accent-blue);
+            width: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-details {
+            flex: 1;
+        }
+
+        .category-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .category-count {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        .category-arrow {
+            color: var(--text-tertiary);
+            transition: transform 0.3s;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .category-header.expanded .category-arrow {
+            transform: rotate(90deg);
+        }
+
+        .category-apps {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 4px;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            padding: 0;
+            transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out, padding 0.4s ease-in-out;
+        }
+
+        .category-header.expanded + .category-apps {
+            max-height: 1000px;
+            overflow-y: auto;
+            opacity: 1;
+            padding: 0 24px 24px;
+        }
+
+        .app-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            margin: 2px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .app-item:hover {
+            background: var(--accent-blue-lighter);
+            transform: scale(1.02);
+            border-color: var(--accent-blue-light);
+            box-shadow: 0 2px 8px rgba(0, 102, 255, 0.15);
+            z-index: 1;
+        }
+
+        .app-icon {
+            font-size: 16px;
+            color: var(--accent-blue);
+            width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .widget {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .widget:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .widget-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .widget-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .widget-action {
+            font-size: 12px;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Schedule Items */
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .schedule-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-primary);
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .schedule-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .schedule-time {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            min-width: 45px;
+        }
+
+        .schedule-content {
+            flex: 1;
+        }
+
+        .schedule-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .schedule-location {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .quick-btn {
+            padding: 12px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            font-size: 13px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .quick-btn:hover {
+            background: var(--accent-blue-lighter);
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            bottom: 32px;
+            left: 32px;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+            background: var(--accent-blue-lighter);
+        }
+
+        .theme-icon {
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        /* User Dropdown Menu */
+        .user-dropdown {
+            position: absolute;
+            top: 68px;
+            right: 40px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px;
+            width: 320px;
+            box-shadow: var(--shadow-xl);
+            display: none;
+            z-index: 1001;
+        }
+
+        .user-dropdown.active {
+            display: block;
+            animation: fadeInDown 0.3s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-header {
+            padding: 20px 16px;
+            border-bottom: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .dropdown-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: 600;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            padding: 4px;
+            box-sizing: border-box;
+        }
+
+        .dropdown-avatar img {
+            width: calc(100% - 8px);
+            height: calc(100% - 8px);
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 4px;
+        }
+
+        .dropdown-avatar:hover .photo-overlay {
+            opacity: 1;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: white;
+            font-size: 14px;
+        }
+
+        .dropdown-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .dropdown-email {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .dropdown-menu {
+            padding: 8px;
+        }
+
+        .dropdown-item {
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border-light);
+            margin: 8px 0;
+        }
+
+        .dropdown-item-icon {
+            width: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+
+        /* Hidden File Input */
+        #photoInput {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 80px;
+            padding: 40px;
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-content {
+                padding: 0 20px;
+            }
+
+            .logo-divider,
+            .logo-subtitle {
+                display: none;
+            }
+
+            .search-container {
+                margin: 0 20px;
+            }
+
+            .main-container {
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .category-apps {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        /* Loading Animation */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg,
+                var(--bg-secondary) 25%,
+                var(--bg-tertiary) 50%,
+                var(--bg-secondary) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div style="display: flex; align-items: center;">
+                <a href="/" class="logo-section">
+                    <img src="/Users/madu/Downloads/logo-uacloud.png" alt="UACloud" class="logo-img">
+                    <div style="display: flex; flex-direction: column; align-items: flex-start; margin-left: 4px;">
+                        <span class="logo-text">UACloud</span>
+                        <span class="logo-subtitle">UNIVERSIDADE DE ALICANTE</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Buscar aplicações, documentos..." id="searchBar">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+            </div>
+
+            <div class="nav-actions">
+                <button class="nav-icon-btn" onclick="toggleLanguageMenu()" title="Idioma">
+                    <i class="fas fa-globe" style="font-size: 18px;"></i>
+                    <span id="currentLangCode" style="font-size: 11px; margin-left: 4px;">ES</span>
+                </button>
+
+                <button class="nav-icon-btn" title="Correio">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m22 7-10 5L2 7"/>
+                    </svg>
+                </button>
+
+                <button class="nav-icon-btn" title="Mensagens">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </button>
+
+                <button class="nav-icon-btn" title="Configurações">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6"/>
+                        <path d="m20.5 7.5-1.5 1.5M7.5 20.5 6 19m13 2-1.5-1.5M6 5l1.5 1.5"/>
+                        <path d="M21 12h-6m-6 0H3"/>
+                    </svg>
+                </button>
+
+                <button class="nav-icon-btn" title="Notificações">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="nav-icon-btn" title="Ajuda">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.5 9a3 3 0 1 1 6 0c0 .5-.2 1-.5 1.5l-.5.5c-.3.3-.5.7-.5 1.2V13"/>
+                        <path d="M12 17h.01"/>
+                    </svg>
+                </button>
+
+                <div class="user-menu" onclick="toggleUserDropdown()">
+                    <div class="user-avatar" id="userAvatar">
+                        <img id="userPhoto" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                        <span id="userInitials">AK</span>
+                    </div>
+                    <span class="user-name">Anna K.</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 class="hero-welcome">Bom dia, Anna <i class="fas fa-hand-wave" style="color: var(--accent-blue);"></i></h1>
+                    <p class="hero-date">Quinta-feira, 19 de setembro de 2024</p>
+                </div>
+                <div style="display: flex; gap: 24px; align-items: center;">
+                    <div style="text-align: center; padding: 12px 20px; background: var(--bg-secondary); border-radius: 12px; border: 1px solid var(--border-light);">
+                        <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 4px;">Período Atual</div>
+                        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">2024/2025</div>
+                        <div style="font-size: 11px; color: var(--accent-blue); margin-top: 2px;">1º Semestre</div>
+                    </div>
+                    <div style="text-align: center; padding: 12px 20px; background: var(--bg-secondary); border-radius: 12px; border: 1px solid var(--border-light);">
+                        <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 4px;">Próxima Aula</div>
+                        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">09:00</div>
+                        <div style="font-size: 11px; color: var(--accent-blue); margin-top: 2px;">Programação</div>
+                    </div>
+                    <div style="text-align: center; padding: 12px 20px; background: var(--bg-secondary); border-radius: 12px; border: 1px solid var(--border-light);">
+                        <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 4px;">Tarefas Hoje</div>
+                        <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">3</div>
+                        <div style="font-size: 11px; color: var(--accent-blue); margin-top: 2px;">Pendentes</div>
+                    </div>
+                    <div style="text-align: center; padding: 12px 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; cursor: pointer; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" onclick="alert('Baixar UACloud Mobile')">
+                        <div style="font-size: 12px; color: rgba(255, 255, 255, 0.9); margin-bottom: 4px;">UACloud Mobile</div>
+                        <div style="font-size: 20px;">📱</div>
+                        <div style="font-size: 11px; color: rgba(255, 255, 255, 0.9); margin-top: 2px;">Baixar App</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+                <div class="stat-value">7.8</div>
+                <div class="stat-label">Nota média</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-book"></i></div>
+                <div class="stat-value">180</div>
+                <div class="stat-label">Créditos totais</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+                <div class="stat-value">6</div>
+                <div class="stat-label">Disciplinas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-value">85%</div>
+                <div class="stat-label">Presença</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-edit"></i></div>
+                <div class="stat-value">3</div>
+                <div class="stat-label">Pendentes</div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Applications -->
+            <section class="applications-section">
+                <div class="section-header">
+                    <h2 class="section-title">Aplicações</h2>
+                    <div class="view-toggle">
+                        <button class="view-btn active">Lista</button>
+                        <button class="view-btn">Grade</button>
+                    </div>
+                </div>
+
+                <div class="app-categories">
+                    <!-- Academic Category -->
+                    <div class="app-category">
+                        <div class="category-header expanded" onclick="toggleCategory(this)">
+                            <div class="category-info">
+                                <span class="category-emoji"><i class="fas fa-graduation-cap"></i></span>
+                                <div class="category-details">
+                                    <div class="category-name">Acadêmico</div>
+                                    <div class="category-count">13 aplicações</div>
+                                </div>
+                            </div>
+                            <span class="category-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </div>
+                        <div class="category-apps">
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-map"></i></span>
+                                <span>SIGUA</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-chart-line"></i></span>
+                                <span>Avaliação</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-calendar"></i></span>
+                                <span>Horário</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-chalkboard-teacher"></i></span>
+                                <span>Tutorias</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-book-open"></i></span>
+                                <span>Guia docente</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-books"></i></span>
+                                <span>Materiais</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-books"></i></span>
+                                <span>Bibliografia</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-poll"></i></span>
+                                <span>Pesquisas</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-user-graduate"></i></span>
+                                <span>Docentia</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-bullseye"></i></span>
+                                <span>Tutorial</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-file-alt"></i></span>
+                                <span>Histórico</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-books"></i></span>
+                                <span>Moodle</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-globe"></i></span>
+                                <span>Xarxes-ICE</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Administrative -->
+                    <div class="app-category">
+                        <div class="category-header" onclick="toggleCategory(this)">
+                            <div class="category-info">
+                                <span class="category-emoji"><i class="fas fa-building-columns"></i></span>
+                                <div class="category-details">
+                                    <div class="category-name">Administrativo</div>
+                                    <div class="category-count">8 aplicações</div>
+                                </div>
+                            </div>
+                            <span class="category-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </div>
+                        <div class="category-apps">
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-clipboard-list"></i></span>
+                                <span>Matrícula</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-comment-dots"></i></span>
+                                <span>Secretaria</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-briefcase"></i></span>
+                                <span>Estágios</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-graduation-cap"></i></span>
+                                <span>RAPI</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-poll"></i></span>
+                                <span>Solicitações</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-university"></i></span>
+                                <span>eAdmin</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-graduation-cap"></i></span>
+                                <span>Mestrados</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-credit-card"></i></span>
+                                <span>Pagamentos</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Communication -->
+                    <div class="app-category">
+                        <div class="category-header" onclick="toggleCategory(this)">
+                            <div class="category-info">
+                                <span class="category-emoji"><i class="fas fa-comments"></i></span>
+                                <div class="category-details">
+                                    <div class="category-name">Comunicação</div>
+                                    <div class="category-count">5 aplicações</div>
+                                </div>
+                            </div>
+                            <span class="category-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </div>
+                        <div class="category-apps">
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-envelope"></i></span>
+                                <span>Mensagens</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-comments"></i></span>
+                                <span>Debates</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-bullhorn"></i></span>
+                                <span>Anúncios</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-envelope-open"></i></span>
+                                <span>Correio</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-users"></i></span>
+                                <span>Grupos</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Services -->
+                    <div class="app-category">
+                        <div class="category-header" onclick="toggleCategory(this)">
+                            <div class="category-info">
+                                <span class="category-emoji"><i class="fas fa-cogs"></i></span>
+                                <div class="category-details">
+                                    <div class="category-name">Serviços</div>
+                                    <div class="category-count">11 aplicações</div>
+                                </div>
+                            </div>
+                            <span class="category-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </div>
+                        <div class="category-apps">
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-cloud"></i></span>
+                                <span>UADrive</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-globe-americas"></i></span>
+                                <span>Mobilidade</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-folder-open"></i></span>
+                                <span>Diretório</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-robot"></i></span>
+                                <span>Smart UA</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-desktop"></i></span>
+                                <span>REDUA</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-link"></i></span>
+                                <span>URL Curto</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-universal-access"></i></span>
+                                <span>Acessibilidade</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-cloud"></i></span>
+                                <span>Externos</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-life-ring"></i></span>
+                                <span>Suporte</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-running"></i></span>
+                                <span>Esportes</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-graduation-cap"></i></span>
+                                <span>Alumni</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tools -->
+                    <div class="app-category">
+                        <div class="category-header" onclick="toggleCategory(this)">
+                            <div class="category-info">
+                                <span class="category-emoji"><i class="fas fa-tools"></i></span>
+                                <div class="category-details">
+                                    <div class="category-name">Ferramentas</div>
+                                    <div class="category-count">4 aplicações</div>
+                                </div>
+                            </div>
+                            <span class="category-arrow"><i class="fas fa-chevron-right"></i></span>
+                        </div>
+                        <div class="category-apps">
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-check-square"></i></span>
+                                <span>Questionários</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-video"></i></span>
+                                <span>Salas virtuais</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-rocket"></i></span>
+                                <span>UAProject</span>
+                            </a>
+                            <a href="#" class="app-item">
+                                <span class="app-icon"><i class="fas fa-brain"></i></span>
+                                <span>CV Outros</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Today's Schedule -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3 class="widget-title">Hoje</h3>
+                        <a href="#" class="widget-action">Ver tudo</a>
+                    </div>
+                    <div class="schedule-list">
+                        <div class="schedule-item">
+                            <div class="schedule-time">09:00</div>
+                            <div class="schedule-content">
+                                <div class="schedule-title">Programação Avançada</div>
+                                <div class="schedule-location">Sala 203</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">11:00</div>
+                            <div class="schedule-content">
+                                <div class="schedule-title">Análise Matemática</div>
+                                <div class="schedule-location">Lab 101</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time">15:00</div>
+                            <div class="schedule-content">
+                                <div class="schedule-title">Física Computacional</div>
+                                <div class="schedule-location">Sala 305</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3 class="widget-title">Notificações</h3>
+                        <a href="#" class="widget-action">Marcar como lidas</a>
+                    </div>
+                    <div class="schedule-list">
+                        <div class="schedule-item">
+                            <div class="schedule-time"><i class="fas fa-book" style="color: var(--accent-blue);"></i></div>
+                            <div class="schedule-content">
+                                <div class="schedule-title">Novos materiais</div>
+                                <div class="schedule-location">Inteligência Artificial</div>
+                            </div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-time"><i class="fas fa-edit" style="color: var(--accent-blue);"></i></div>
+                            <div class="schedule-content">
+                                <div class="schedule-title">Próximo exame</div>
+                                <div class="schedule-location">22 de setembro</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Quick Actions -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3 class="widget-title">Acesso rápido</h3>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="quick-btn">
+                            <i class="fas fa-book" style="margin-right: 8px;"></i>
+                            <span>Biblioteca</span>
+                        </button>
+                        <button class="quick-btn">
+                            <i class="fas fa-envelope" style="margin-right: 8px;"></i>
+                            <span>Correio</span>
+                        </button>
+                        <button class="quick-btn">
+                            <i class="fas fa-running" style="margin-right: 8px;"></i>
+                            <span>Esportes</span>
+                        </button>
+                        <button class="quick-btn">
+                            <i class="fas fa-credit-card" style="margin-right: 8px;"></i>
+                            <span>Pagamentos</span>
+                        </button>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </div>
+
+    <!-- Language Dropdown -->
+    <div class="language-dropdown" id="languageDropdown" style="position: absolute; top: 68px; left: 50%; transform: translateX(-50%); background: var(--bg-primary); border: 1px solid var(--border); border-radius: 12px; padding: 8px; width: 200px; box-shadow: var(--shadow-xl); display: none; z-index: 1001;">
+        <div style="padding: 8px;">
+            <h4 style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-light);">
+                <i class="fas fa-language" style="margin-right: 8px;"></i>Selecionar Idioma
+            </h4>
+            <div class="language-list" style="display: flex; flex-direction: column; gap: 4px;">
+                <button class="language-option" onclick="changeLanguage('es')" style="display: flex; align-items: center; padding: 10px; background: transparent; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s; text-align: left; width: 100%;">
+                    <span style="font-size: 14px; color: var(--text-primary);">Español</span>
+                    <i class="fas fa-check" style="margin-left: auto; color: var(--accent-blue); display: block;"></i>
+                </button>
+                <button class="language-option" onclick="changeLanguage('va')" style="display: flex; align-items: center; padding: 10px; background: transparent; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s; text-align: left; width: 100%;">
+                    <span style="font-size: 14px; color: var(--text-primary);">Valencià</span>
+                    <i class="fas fa-check" style="margin-left: auto; color: var(--accent-blue); display: none;"></i>
+                </button>
+                <button class="language-option" onclick="changeLanguage('en')" style="display: flex; align-items: center; padding: 10px; background: transparent; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s; text-align: left; width: 100%;">
+                    <span style="font-size: 14px; color: var(--text-primary);">English</span>
+                    <i class="fas fa-check" style="margin-left: auto; color: var(--accent-blue); display: none;"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dropdown -->
+    <div class="user-dropdown" id="userDropdown">
+        <div class="dropdown-header">
+            <div class="dropdown-avatar" onclick="document.getElementById('photoInput').click()">
+                <img id="dropdownPhoto" src="" alt="" style="display: none;">
+                <span id="dropdownInitials">AK</span>
+                <div class="photo-overlay">
+                    <i class="fas fa-camera"></i> Mudar foto
+                </div>
+            </div>
+            <div class="dropdown-name">Anna Kondratieva</div>
+            <div class="dropdown-email">anna.k@ua.es</div>
+        </div>
+        <div class="dropdown-menu">
+            <a href="#" class="dropdown-item">
+                <span class="dropdown-item-icon"><i class="fas fa-user"></i></span>
+                <span>Meu Perfil</span>
+            </a>
+            <a href="#" class="dropdown-item">
+                <span class="dropdown-item-icon"><i class="fas fa-cog"></i></span>
+                <span>Configurações</span>
+            </a>
+            <a href="#" class="dropdown-item">
+                <span class="dropdown-item-icon"><i class="fas fa-bell"></i></span>
+                <span>Notificações</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item">
+                <span class="dropdown-item-icon"><i class="fas fa-question-circle"></i></span>
+                <span>Ajuda e Suporte</span>
+            </a>
+            <a href="#" class="dropdown-item">
+                <span class="dropdown-item-icon"><i class="fas fa-sign-out-alt"></i></span>
+                <span>Sair</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hidden File Input -->
+    <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)">
+
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="background: var(--bg-primary); border-radius: 20px; padding: 32px; width: 90%; max-width: 480px; box-shadow: var(--shadow-xl); animation: fadeInUp 0.3s ease-out;">
+            <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Avalie sua experiência</h2>
+            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 24px;">Sua opinião é importante para melhorarmos o UACloud</p>
+
+            <div style="margin-bottom: 24px;">
+                <p style="font-size: 14px; font-weight: 500; margin-bottom: 12px; color: var(--text-primary);">Como você avalia o novo UACloud?</p>
+                <div id="starRating" style="display: flex; gap: 8px; justify-content: center; margin-bottom: 20px;">
+                    <i class="fas fa-star" style="font-size: 32px; color: #ddd; cursor: pointer; transition: all 0.2s;" onclick="setRating(1)"></i>
+                    <i class="fas fa-star" style="font-size: 32px; color: #ddd; cursor: pointer; transition: all 0.2s;" onclick="setRating(2)"></i>
+                    <i class="fas fa-star" style="font-size: 32px; color: #ddd; cursor: pointer; transition: all 0.2s;" onclick="setRating(3)"></i>
+                    <i class="fas fa-star" style="font-size: 32px; color: #ddd; cursor: pointer; transition: all 0.2s;" onclick="setRating(4)"></i>
+                    <i class="fas fa-star" style="font-size: 32px; color: #ddd; cursor: pointer; transition: all 0.2s;" onclick="setRating(5)"></i>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 24px;">
+                <label style="font-size: 14px; font-weight: 500; margin-bottom: 8px; display: block; color: var(--text-primary);">Deixe seu comentário (opcional)</label>
+                <textarea id="feedbackText" style="width: 100%; height: 100px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-secondary); color: var(--text-primary); font-size: 14px; resize: none;" placeholder="Conte-nos o que você achou..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px;">
+                <button onclick="submitFeedback()" style="flex: 1; padding: 12px; background: var(--accent-blue); color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                    Enviar Avaliação
+                </button>
+                <button onclick="closeFeedbackModal()" style="padding: 12px 24px; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.3s;">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" title="Mudar tema">
+        <span class="theme-icon" id="themeIcon"><i class="fas fa-moon"></i></span>
+    </button>
+
+    <!-- Footer -->
+    <footer style="background: linear-gradient(135deg, #1e3c72 0%, #2c5aa0 100%); margin-top: 80px; padding: 60px 0 20px; color: white;">
+        <div style="max-width: 1400px; margin: 0 auto; padding: 0 40px;">
+            <!-- Main Footer Content -->
+            <div style="display: flex; justify-content: space-between; align-items: start; gap: 60px; padding-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+
+                <!-- Left Section -->
+                <div style="flex: 1;">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                        <img src="/Users/madu/Downloads/logo-uacloud.png" alt="UACloud" style="width: 56px; height: 56px; filter: brightness(0) invert(1);">
+                        <div>
+                            <div style="font-size: 28px; font-weight: 300;">UACloud</div>
+                            <div style="font-size: 11px; opacity: 0.8; letter-spacing: 2px; text-transform: uppercase;">UNIVERSIDADE DE ALICANTE</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 14px; line-height: 1.6; opacity: 0.9; max-width: 400px;">
+                        Transformando a educação através da tecnologia. Conectando estudantes, professores e funcionários em uma plataforma unificada.
+                    </p>
+                </div>
+
+                <!-- Center Section -->
+                <div style="flex: 1; display: flex; justify-content: center;">
+                    <div>
+                        <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 20px; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px;">Contato</h4>
+                        <div style="font-size: 14px; line-height: 1.8; opacity: 0.8;">
+                            <p>Carretera Sant Vicent del Raspeig s/n</p>
+                            <p>03690 Sant Vicent del Raspeig, Alicante</p>
+                            <p style="margin-top: 12px;">
+                                <i class="fas fa-phone" style="margin-right: 8px; font-size: 12px;"></i>96 590 34 00
+                            </p>
+                            <p>
+                                <i class="fas fa-envelope" style="margin-right: 8px; font-size: 12px;"></i>informacio@ua.es
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Section -->
+                <div style="flex: 1; text-align: right;">
+                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 20px; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px;">Conecte-se</h4>
+                    <div style="display: flex; gap: 12px; justify-content: flex-end; margin-bottom: 24px;">
+                        <a href="#" style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; transition: all 0.3s;" onmouseover="this.style.background='rgba(255, 255, 255, 0.2)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; transition: all 0.3s;" onmouseover="this.style.background='rgba(255, 255, 255, 0.2)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                    <div style="font-size: 13px; opacity: 0.8;">
+                        <p>Campus de Excelência Internacional</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div style="padding-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-size: 13px; opacity: 0.7;">
+                    © 2024 Universidade de Alicante · Todos os direitos reservados
+                </div>
+                <div style="display: flex; gap: 24px; font-size: 13px;">
+                    <a href="#" style="color: white; text-decoration: none; opacity: 0.7; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">Privacidade</a>
+                    <a href="#" style="color: white; text-decoration: none; opacity: 0.7; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">Termos</a>
+                    <a href="#" style="color: white; text-decoration: none; opacity: 0.7; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">Acessibilidade</a>
+                    <a href="#" style="color: white; text-decoration: none; opacity: 0.7; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">Mapa do Site</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle category expansion
+        function toggleCategory(header) {
+            const wasExpanded = header.classList.contains('expanded');
+
+            // Close all categories first
+            document.querySelectorAll('.category-header').forEach(h => {
+                h.classList.remove('expanded');
+            });
+
+            // If it wasn't expanded, open it
+            if (!wasExpanded) {
+                header.classList.add('expanded');
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Search functionality
+        document.getElementById('searchBar').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.app-item').forEach(app => {
+                const name = app.textContent.toLowerCase();
+                app.style.display = name.includes(query) ? 'flex' : 'none';
+            });
+        });
+
+        // View toggle
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const appCategories = document.querySelector('.app-categories');
+                const allApps = document.querySelectorAll('.app-item');
+
+                if (this.textContent.trim() === 'Grade') {
+                    // Grid view - Show all apps in a single grid
+                    appCategories.classList.add('grid-view');
+
+                    // Create a container for all apps if it doesn't exist
+                    let gridContainer = document.querySelector('.apps-grid-container');
+                    if (!gridContainer) {
+                        gridContainer = document.createElement('div');
+                        gridContainer.className = 'apps-grid-container';
+                        gridContainer.style.cssText = `
+                            display: grid;
+                            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                            gap: 12px;
+                            padding: 20px;
+                            background: var(--bg-secondary);
+                            border-radius: 16px;
+                            border: 1px solid var(--border-light);
+                        `;
+                        appCategories.innerHTML = '';
+                        appCategories.appendChild(gridContainer);
+                    }
+
+                    // Move all apps to the grid container
+                    allApps.forEach(app => {
+                        const clonedApp = app.cloneNode(true);
+                        clonedApp.style.cssText = `
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            justify-content: center;
+                            padding: 16px 8px;
+                            background: var(--bg-primary);
+                            border-radius: 12px;
+                            text-decoration: none;
+                            color: var(--text-primary);
+                            font-size: 12px;
+                            transition: all 0.2s;
+                            border: 1px solid var(--border-light);
+                            text-align: center;
+                            min-height: 100px;
+                            gap: 8px;
+                        `;
+                        // Adjust icon size for grid view
+                        const icon = clonedApp.querySelector('.app-icon');
+                        if (icon) {
+                            icon.style.fontSize = '24px';
+                            icon.style.marginBottom = '4px';
+                        }
+                        gridContainer.appendChild(clonedApp);
+                    });
+
+                    // Hide original categories
+                    document.querySelectorAll('.app-category').forEach(cat => {
+                        cat.style.display = 'none';
+                    });
+
+                } else {
+                    // List view (default) - restore original structure
+                    location.reload(); // Simple reload to restore original structure
+                }
+            });
+        });
+
+        // Theme Management
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to 'light'
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        updateThemeIcon(currentTheme);
+
+        // Theme toggle functionality
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+
+            // Add animation
+            themeToggle.style.transform = 'scale(0.8) rotate(360deg)';
+            setTimeout(() => {
+                themeToggle.style.transform = '';
+            }, 300);
+        });
+
+        // Update theme icon
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                themeIcon.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        }
+
+        // Optional: Detect system theme preference on first visit
+        if (!localStorage.getItem('theme')) {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                html.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeIcon('dark');
+            }
+        }
+
+        // User Dropdown Toggle
+        function toggleUserDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        window.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const userMenu = document.querySelector('.user-menu');
+
+            if (!userMenu.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Handle Photo Upload
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    const imageUrl = e.target.result;
+
+                    // Update avatar in header
+                    const userPhoto = document.getElementById('userPhoto');
+                    const userInitials = document.getElementById('userInitials');
+                    userPhoto.src = imageUrl;
+                    userPhoto.style.display = 'block';
+                    userInitials.style.display = 'none';
+
+                    // Update avatar in dropdown
+                    const dropdownPhoto = document.getElementById('dropdownPhoto');
+                    const dropdownInitials = document.getElementById('dropdownInitials');
+                    dropdownPhoto.src = imageUrl;
+                    dropdownPhoto.style.display = 'block';
+                    dropdownInitials.style.display = 'none';
+
+                    // Save to localStorage
+                    localStorage.setItem('userPhoto', imageUrl);
+                };
+
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Load saved photo on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedPhoto = localStorage.getItem('userPhoto');
+            if (savedPhoto) {
+                document.getElementById('userPhoto').src = savedPhoto;
+                document.getElementById('userPhoto').style.display = 'block';
+                document.getElementById('userInitials').style.display = 'none';
+
+                document.getElementById('dropdownPhoto').src = savedPhoto;
+                document.getElementById('dropdownPhoto').style.display = 'block';
+                document.getElementById('dropdownInitials').style.display = 'none';
+            }
+        });
+
+        // Feedback Modal Functions
+        let currentRating = 0;
+
+        function openFeedbackModal() {
+            const modal = document.getElementById('feedbackModal');
+            modal.style.display = 'flex';
+            currentRating = 0;
+            updateStars();
+        }
+
+        function closeFeedbackModal() {
+            const modal = document.getElementById('feedbackModal');
+            modal.style.display = 'none';
+            document.getElementById('feedbackText').value = '';
+            currentRating = 0;
+            updateStars();
+        }
+
+        function setRating(rating) {
+            currentRating = rating;
+            updateStars();
+        }
+
+        function updateStars() {
+            const stars = document.querySelectorAll('#starRating i');
+            stars.forEach((star, index) => {
+                if (index < currentRating) {
+                    star.style.color = '#ffd700';
+                    star.style.transform = 'scale(1.1)';
+                } else {
+                    star.style.color = '#ddd';
+                    star.style.transform = 'scale(1)';
+                }
+            });
+        }
+
+        function submitFeedback() {
+            if (currentRating === 0) {
+                alert('Por favor, selecione uma avaliação com estrelas');
+                return;
+            }
+
+            const comment = document.getElementById('feedbackText').value;
+            const feedback = {
+                rating: currentRating,
+                comment: comment,
+                date: new Date().toISOString()
+            };
+
+            // Save feedback to localStorage
+            let feedbacks = JSON.parse(localStorage.getItem('uacloud_feedbacks') || '[]');
+            feedbacks.push(feedback);
+            localStorage.setItem('uacloud_feedbacks', JSON.stringify(feedbacks));
+
+            // Show success message
+            alert(`Obrigado pela sua avaliação! Você deu ${currentRating} estrela${currentRating > 1 ? 's' : ''}.`);
+            closeFeedbackModal();
+        }
+
+        // Close modal on outside click
+        document.getElementById('feedbackModal').addEventListener('click', (e) => {
+            if (e.target.id === 'feedbackModal') {
+                closeFeedbackModal();
+            }
+        });
+
+        // Language translations
+        const translations = {
+            es: {
+                welcome: 'Buenas tardes',
+                tasksToday: 'Tareas Hoy',
+                academic: 'Académico',
+                administrative: 'Administrativo',
+                communication: 'Comunicación',
+                resources: 'Recursos',
+                tools: 'Herramientas',
+                profile: 'Mi Perfil',
+                settings: 'Configuración',
+                notifications: 'Notificaciones',
+                help: 'Ayuda y Soporte',
+                logout: 'Salir',
+                search: 'Buscar aplicaciones...',
+                listView: 'Lista',
+                gridView: 'Cuadrícula'
+            },
+            va: {
+                welcome: 'Bona vesprada',
+                tasksToday: 'Tasques Hui',
+                academic: 'Acadèmic',
+                administrative: 'Administratiu',
+                communication: 'Comunicació',
+                resources: 'Recursos',
+                tools: 'Eines',
+                profile: 'El meu Perfil',
+                settings: 'Configuració',
+                notifications: 'Notificacions',
+                help: 'Ajuda i Suport',
+                logout: 'Eixir',
+                search: 'Buscar aplicacions...',
+                listView: 'Llista',
+                gridView: 'Quadrícula'
+            },
+            en: {
+                welcome: 'Good afternoon',
+                tasksToday: 'Today\'s Tasks',
+                academic: 'Academic',
+                administrative: 'Administrative',
+                communication: 'Communication',
+                resources: 'Resources',
+                tools: 'Tools',
+                profile: 'My Profile',
+                settings: 'Settings',
+                notifications: 'Notifications',
+                help: 'Help & Support',
+                logout: 'Sign Out',
+                search: 'Search applications...',
+                listView: 'List',
+                gridView: 'Grid'
+            }
+        };
+
+        // Language Menu Functions
+        let currentLanguage = localStorage.getItem('uacloud_language') || 'es';
+
+        function toggleLanguageMenu() {
+            const dropdown = document.getElementById('languageDropdown');
+            const isVisible = dropdown.style.display === 'block';
+            dropdown.style.display = isVisible ? 'none' : 'block';
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('uacloud_language', lang);
+
+            // Update language button text
+            const langCodes = {
+                'es': 'ES',
+                'va': 'VA',
+                'en': 'EN'
+            };
+
+            const langBtn = document.getElementById('currentLangCode');
+            if (langBtn) {
+                langBtn.textContent = langCodes[lang];
+            }
+
+            // Update checkmarks
+            document.querySelectorAll('.language-option i').forEach(icon => {
+                icon.style.display = 'none';
+            });
+
+            const selectedOption = document.querySelector(`.language-option[onclick="changeLanguage('${lang}')"] i`);
+            if (selectedOption) {
+                selectedOption.style.display = 'block';
+            }
+
+            // Close dropdown
+            document.getElementById('languageDropdown').style.display = 'none';
+
+            // Translate interface
+            translateInterface(lang);
+        }
+
+        // Close language dropdown on outside click
+        window.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('languageDropdown');
+            const langBtn = e.target.closest('.nav-icon-btn[onclick*="toggleLanguageMenu"]');
+
+            if (!langBtn && !dropdown.contains(e.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+
+        // Function to translate the interface
+        function translateInterface(lang) {
+            const t = translations[lang];
+            if (!t) return;
+
+            // Translate elements with data-translate attribute
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (t[key]) {
+                    element.textContent = t[key];
+                }
+            });
+
+            // Translate specific elements
+            const welcomeText = document.querySelector('.dashboard-header h1');
+            if (welcomeText) {
+                const name = 'Anna'; // Keep the name
+                welcomeText.textContent = `${t.welcome || 'Boa tarde'}, ${name}`;
+            }
+
+            // Translate search placeholder
+            const searchBar = document.getElementById('searchBar');
+            if (searchBar) {
+                searchBar.placeholder = t.search || 'Buscar aplicações...';
+            }
+
+            // Translate view buttons
+            const listBtn = document.querySelector('.view-btn:first-child');
+            const gridBtn = document.querySelector('.view-btn:last-child');
+            if (listBtn) listBtn.textContent = t.listView || 'Lista';
+            if (gridBtn) gridBtn.textContent = t.gridView || 'Grade';
+
+            // Translate category headers
+            const categoryHeaders = {
+                'Acadêmico': t.academic,
+                'Administrativo': t.administrative,
+                'Comunicação': t.communication,
+                'Recursos': t.resources,
+                'Ferramentas': t.tools
+            };
+
+            document.querySelectorAll('.category-header h3').forEach(header => {
+                const currentText = header.textContent;
+                if (categoryHeaders[currentText]) {
+                    header.textContent = categoryHeaders[currentText];
+                }
+            });
+
+            // Translate dropdown menu items
+            const dropdownItems = document.querySelectorAll('.dropdown-item span:not(.dropdown-item-icon)');
+            const menuTranslations = {
+                'Meu Perfil': t.profile,
+                'Configurações': t.settings,
+                'Notificações': t.notifications,
+                'Ajuda e Suporte': t.help,
+                'Sair': t.logout
+            };
+
+            dropdownItems.forEach(item => {
+                const currentText = item.textContent;
+                if (menuTranslations[currentText]) {
+                    item.textContent = menuTranslations[currentText];
+                }
+            });
+        }
+
+        // Set initial language on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLanguage);
+        });
+
+        // Add hover effect to language options
+        document.querySelectorAll('.language-option').forEach(option => {
+            option.addEventListener('mouseenter', function() {
+                this.style.background = 'var(--bg-secondary)';
+            });
+            option.addEventListener('mouseleave', function() {
+                this.style.background = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>
