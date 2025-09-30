@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGC MED - Fluxograma de Dados</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            max-width: 1240px;
+            width: 100%;
+        }
+        svg {
+            width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Title -->
+  <text x="600" y="30" font-size="24" font-weight="bold" text-anchor="middle" fill="#1e40af">
+    NGC MED - Fluxograma de Dados
+  </text>
+
+  <!-- Legend -->
+  <rect x="50" y="60" width="200" height="80" fill="#f3f4f6" stroke="#6b7280" rx="5"/>
+  <text x="60" y="80" font-size="12" font-weight="bold">Legenda:</text>
+  <rect x="60" y="85" width="30" height="15" fill="#dbeafe"/>
+  <text x="95" y="95" font-size="11">Entrada de Dados</text>
+  <rect x="60" y="105" width="30" height="15" fill="#fef3c7"/>
+  <text x="95" y="115" font-size="11">Processamento</text>
+  <rect x="60" y="125" width="30" height="15" fill="#d1fae5"/>
+  <text x="95" y="135" font-size="11">Armazenamento</text>
+
+  <!-- 1. Tenant Resolution Flow -->
+  <g id="tenant-flow">
+    <text x="100" y="180" font-size="16" font-weight="bold" fill="#374151">1. Identificação do Tenant</text>
+
+    <!-- URL Entry -->
+    <rect x="50" y="200" width="150" height="50" fill="#dbeafe" stroke="#3b82f6" rx="5"/>
+    <text x="125" y="225" text-anchor="middle" font-size="12">URL de Acesso</text>
+    <text x="125" y="240" text-anchor="middle" font-size="10">ngcomed.app.com</text>
+
+    <!-- Arrow -->
+    <path d="M 200 225 L 250 225" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowblue)"/>
+
+    <!-- Subdomain Parser -->
+    <rect x="250" y="200" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="325" y="225" text-anchor="middle" font-size="12">Parser Subdomínio</text>
+    <text x="325" y="240" text-anchor="middle" font-size="10">Extrai: "ngcomed"</text>
+
+    <!-- Arrow -->
+    <path d="M 400 225 L 450 225" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- Database Query -->
+    <rect x="450" y="200" width="150" height="50" fill="#d1fae5" stroke="#10b981" rx="5"/>
+    <text x="525" y="225" text-anchor="middle" font-size="12">Query Database</text>
+    <text x="525" y="240" text-anchor="middle" font-size="10">whitelabel_partners</text>
+
+    <!-- Arrow -->
+    <path d="M 600 225 L 650 225" stroke="#10b981" stroke-width="2" marker-end="url(#arrowgreen)"/>
+
+    <!-- Tenant Context -->
+    <rect x="650" y="200" width="150" height="50" fill="#e9d5ff" stroke="#9333ea" rx="5"/>
+    <text x="725" y="225" text-anchor="middle" font-size="12">Contexto Tenant</text>
+    <text x="725" y="240" text-anchor="middle" font-size="10">Config + Branding</text>
+  </g>
+
+  <!-- 2. Authentication Flow -->
+  <g id="auth-flow">
+    <text x="100" y="290" font-size="16" font-weight="bold" fill="#374151">2. Autenticação de Usuário</text>
+
+    <!-- Login Form -->
+    <rect x="50" y="310" width="150" height="50" fill="#dbeafe" stroke="#3b82f6" rx="5"/>
+    <text x="125" y="335" text-anchor="middle" font-size="12">Login Médico</text>
+    <text x="125" y="350" text-anchor="middle" font-size="10">email + senha</text>
+
+    <!-- Arrow -->
+    <path d="M 200 335 L 250 335" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowblue)"/>
+
+    <!-- Validate -->
+    <rect x="250" y="310" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="325" y="335" text-anchor="middle" font-size="12">Validar no Tenant</text>
+    <text x="325" y="350" text-anchor="middle" font-size="10">bcrypt + tenant_id</text>
+
+    <!-- Arrow -->
+    <path d="M 400 335 L 450 335" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- JWT Generation -->
+    <rect x="450" y="310" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="525" y="335" text-anchor="middle" font-size="12">Gerar JWT</text>
+    <text x="525" y="350" text-anchor="middle" font-size="10">user + tenant + role</text>
+
+    <!-- Arrow -->
+    <path d="M 600 335 L 650 335" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- Session -->
+    <rect x="650" y="310" width="150" height="50" fill="#d1fae5" stroke="#10b981" rx="5"/>
+    <text x="725" y="335" text-anchor="middle" font-size="12">Sessão Ativa</text>
+    <text x="725" y="350" text-anchor="middle" font-size="10">Redis Cache</text>
+  </g>
+
+  <!-- 3. Banking Integration Flow -->
+  <g id="banking-flow">
+    <text x="100" y="400" font-size="16" font-weight="bold" fill="#374151">3. Integração Bancária</text>
+
+    <!-- Connect Bank -->
+    <rect x="50" y="420" width="150" height="50" fill="#dbeafe" stroke="#3b82f6" rx="5"/>
+    <text x="125" y="445" text-anchor="middle" font-size="12">Conectar Banco</text>
+    <text x="125" y="460" text-anchor="middle" font-size="10">Widget Pluggy</text>
+
+    <!-- Arrow -->
+    <path d="M 200 445 L 250 445" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowblue)"/>
+
+    <!-- Pluggy API -->
+    <rect x="250" y="420" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="325" y="445" text-anchor="middle" font-size="12">API Pluggy</text>
+    <text x="325" y="460" text-anchor="middle" font-size="10">OAuth + Scraping</text>
+
+    <!-- Arrow -->
+    <path d="M 400 445 L 450 445" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- Transactions -->
+    <rect x="450" y="420" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="525" y="445" text-anchor="middle" font-size="12">Buscar Transações</text>
+    <text x="525" y="460" text-anchor="middle" font-size="10">Últimos 90 dias</text>
+
+    <!-- Arrow -->
+    <path d="M 600 445 L 650 445" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- Categorization -->
+    <rect x="650" y="420" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="725" y="445" text-anchor="middle" font-size="12">Categorização IA</text>
+    <text x="725" y="460" text-anchor="middle" font-size="10">ML + Regras</text>
+
+    <!-- Arrow -->
+    <path d="M 800 445 L 850 445" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- Store -->
+    <rect x="850" y="420" width="150" height="50" fill="#d1fae5" stroke="#10b981" rx="5"/>
+    <text x="925" y="445" text-anchor="middle" font-size="12">Salvar no Tenant</text>
+    <text x="925" y="460" text-anchor="middle" font-size="10">transactions table</text>
+  </g>
+
+  <!-- 4. Document Flow -->
+  <g id="document-flow">
+    <text x="100" y="510" font-size="16" font-weight="bold" fill="#374151">4. Gestão Documental</text>
+
+    <!-- Upload -->
+    <rect x="50" y="530" width="150" height="50" fill="#dbeafe" stroke="#3b82f6" rx="5"/>
+    <text x="125" y="555" text-anchor="middle" font-size="12">Upload Documento</text>
+    <text x="125" y="570" text-anchor="middle" font-size="10">PDF/JPG/PNG</text>
+
+    <!-- Arrow -->
+    <path d="M 200 555 L 250 555" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowblue)"/>
+
+    <!-- Validation -->
+    <rect x="250" y="530" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="325" y="555" text-anchor="middle" font-size="12">Validar Arquivo</text>
+    <text x="325" y="570" text-anchor="middle" font-size="10">Tipo + Tamanho</text>
+
+    <!-- Arrow -->
+    <path d="M 400 555 L 450 555" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- S3 Upload -->
+    <rect x="450" y="530" width="150" height="50" fill="#d1fae5" stroke="#10b981" rx="5"/>
+    <text x="525" y="555" text-anchor="middle" font-size="12">DO Spaces (S3)</text>
+    <text x="525" y="570" text-anchor="middle" font-size="10">/tenant/company/docs</text>
+
+    <!-- Arrow -->
+    <path d="M 600 555 L 650 555" stroke="#10b981" stroke-width="2" marker-end="url(#arrowgreen)"/>
+
+    <!-- Metadata -->
+    <rect x="650" y="530" width="150" height="50" fill="#d1fae5" stroke="#10b981" rx="5"/>
+    <text x="725" y="555" text-anchor="middle" font-size="12">Salvar Metadata</text>
+    <text x="725" y="570" text-anchor="middle" font-size="10">documents table</text>
+  </g>
+
+  <!-- 5. Dashboard Data Flow -->
+  <g id="dashboard-flow">
+    <text x="100" y="620" font-size="16" font-weight="bold" fill="#374151">5. Dashboard e Relatórios</text>
+
+    <!-- Request -->
+    <rect x="50" y="640" width="150" height="50" fill="#dbeafe" stroke="#3b82f6" rx="5"/>
+    <text x="125" y="665" text-anchor="middle" font-size="12">Request Dashboard</text>
+    <text x="125" y="680" text-anchor="middle" font-size="10">GET /dashboard</text>
+
+    <!-- Arrow -->
+    <path d="M 200 665 L 250 665" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowblue)"/>
+
+    <!-- Cache Check -->
+    <rect x="250" y="640" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="325" y="665" text-anchor="middle" font-size="12">Verificar Cache</text>
+    <text x="325" y="680" text-anchor="middle" font-size="10">Redis TTL: 5min</text>
+
+    <!-- Arrow -->
+    <path d="M 400 665 L 450 665" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- Query -->
+    <rect x="450" y="640" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="525" y="665" text-anchor="middle" font-size="12">Agregar Dados</text>
+    <text x="525" y="680" text-anchor="middle" font-size="10">SQL Aggregations</text>
+
+    <!-- Arrow -->
+    <path d="M 600 665 L 650 665" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- Transform -->
+    <rect x="650" y="640" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="725" y="665" text-anchor="middle" font-size="12">Formatar JSON</text>
+    <text x="725" y="680" text-anchor="middle" font-size="10">KPIs + Charts</text>
+
+    <!-- Arrow -->
+    <path d="M 800 665 L 850 665" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- Response -->
+    <rect x="850" y="640" width="150" height="50" fill="#e9d5ff" stroke="#9333ea" rx="5"/>
+    <text x="925" y="665" text-anchor="middle" font-size="12">Response API</text>
+    <text x="925" y="680" text-anchor="middle" font-size="10">JSON + Cache</text>
+  </g>
+
+  <!-- 6. Payment Flow -->
+  <g id="payment-flow">
+    <text x="100" y="730" font-size="16" font-weight="bold" fill="#374151">6. Fluxo de Pagamento</text>
+
+    <!-- Checkout -->
+    <rect x="50" y="750" width="150" height="50" fill="#dbeafe" stroke="#3b82f6" rx="5"/>
+    <text x="125" y="775" text-anchor="middle" font-size="12">Checkout Stripe</text>
+
+    <!-- Arrow -->
+    <path d="M 200 775 L 250 775" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowblue)"/>
+
+    <!-- Process -->
+    <rect x="250" y="750" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="325" y="775" text-anchor="middle" font-size="12">Processar Pagamento</text>
+
+    <!-- Arrow -->
+    <path d="M 400 775 L 450 775" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- Webhook -->
+    <rect x="450" y="750" width="150" height="50" fill="#fef3c7" stroke="#f59e0b" rx="5"/>
+    <text x="525" y="775" text-anchor="middle" font-size="12">Webhook Stripe</text>
+
+    <!-- Arrow -->
+    <path d="M 600 775 L 650 775" stroke="#f59e0b" stroke-width="2" marker-end="url(#arroworange)"/>
+
+    <!-- Update -->
+    <rect x="650" y="750" width="150" height="50" fill="#d1fae5" stroke="#10b981" rx="5"/>
+    <text x="725" y="775" text-anchor="middle" font-size="12">Ativar Assinatura</text>
+  </g>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowblue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arroworange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowgreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#10b981"/>
+    </marker>
+  </defs>
+</svg>
+    </div>
+</body>
+</html>
